@@ -3,10 +3,12 @@ const route = useRoute();
 const { currentVersion } = useDocsVersion();
 
 const pages = computed(() =>
-  DOCS_NAV.flatMap(g => g.items).map(p => ({
-    title: p.title,
-    to: `/docs/${currentVersion.value}/${p.slug}`
-  }))
+  DOCS_NAV.flatMap(g => g.items)
+    .filter(p => hasPageSince(currentVersion.value, p.since))
+    .map(p => ({
+      title: p.title,
+      to: `/docs/${currentVersion.value}/${p.slug}`
+    }))
 );
 
 const currentIndex = computed(() => pages.value.findIndex(p => p.to === route.path));

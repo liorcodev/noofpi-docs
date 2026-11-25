@@ -7,10 +7,12 @@ const versionOpen = ref(false);
 const navigation = computed(() =>
   DOCS_NAV.map(section => ({
     ...section,
-    items: section.items.map(item => ({
-      ...item,
-      to: `/docs/${currentVersion.value}/${item.slug}`
-    }))
+    items: section.items
+      .filter(item => hasPageSince(currentVersion.value, item.since))
+      .map(item => ({
+        ...item,
+        to: `/docs/${currentVersion.value}/${item.slug}`
+      }))
   }))
 );
 

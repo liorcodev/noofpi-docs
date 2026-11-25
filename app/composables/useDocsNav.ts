@@ -1,6 +1,8 @@
 export interface DocsNavItem {
   title: string;
   slug: string;
+  /** First version that has the page. Older versions hide it from the navigation. */
+  since?: string;
 }
 
 export interface DocsNavGroup {
@@ -48,6 +50,7 @@ export const DOCS_NAV: DocsNavGroup[] = [
       { title: 'Security', slug: 'guides/security' },
       { title: 'Fonts', slug: 'guides/fonts' },
       { title: 'Images', slug: 'guides/images' },
+      { title: 'SEO', slug: 'guides/seo', since: 'v2.0.0' },
       { title: 'Devtools', slug: 'guides/devtools' }
     ]
   },

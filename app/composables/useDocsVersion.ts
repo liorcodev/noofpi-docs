@@ -1,5 +1,5 @@
 // List versions newest-first; the first entry is treated as "latest".
-export const DOCS_VERSIONS = ['v1.2.0', 'v1.1.2', 'v1.1.1', 'v1.1.0', 'v1.0.0'] as const;
+export const DOCS_VERSIONS = ['v2.0.0', 'v1.2.0', 'v1.1.2', 'v1.1.1', 'v1.1.0', 'v1.0.0'] as const;
 export type DocsVersion = (typeof DOCS_VERSIONS)[number];
 export const LATEST_VERSION: DocsVersion = DOCS_VERSIONS[0]!;
 
@@ -11,6 +11,14 @@ export function getFallbackChain(version: string): string[] {
   const idx = (DOCS_VERSIONS as readonly string[]).indexOf(version);
   if (idx === -1) return [...DOCS_VERSIONS];
   return (DOCS_VERSIONS as readonly string[]).slice(idx);
+}
+
+/** Whether `version` includes a page added in `since` (versions are listed newest-first). */
+export function hasPageSince(version: string, since?: string): boolean {
+  if (!since) return true;
+  const versions = DOCS_VERSIONS as readonly string[];
+  const current = versions.indexOf(version);
+  return current !== -1 && current <= versions.indexOf(since);
 }
 
 export function useDocsVersion() {
