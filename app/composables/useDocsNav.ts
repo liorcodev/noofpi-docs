@@ -51,6 +51,10 @@ export const DOCS_NAV: DocsNavGroup[] = [
       { title: 'Fonts', slug: 'guides/fonts' },
       { title: 'Images', slug: 'guides/images' },
       { title: 'SEO', slug: 'guides/seo', since: 'v2.0.0' },
+      { title: 'Prerendering', slug: 'guides/prerendering', since: 'v3.0.0' },
+      { title: 'Caching & Headers', slug: 'guides/caching-and-headers', since: 'v3.0.0' },
+      { title: 'Streaming SSR', slug: 'guides/streaming', since: 'v3.0.0' },
+      { title: 'Sessions', slug: 'guides/sessions', since: 'v3.0.0' },
       { title: 'Devtools', slug: 'guides/devtools' }
     ]
   },

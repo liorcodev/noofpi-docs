@@ -120,7 +120,7 @@ const nuxtAdvantages = [
   {
     icon: 'heroicons:squares-plus',
     title: 'Batteries included',
-    desc: 'Fonts, images, i18n, cookies, forms, Tailwind v4 and six deploy presets in one package, one config and one version to track.'
+    desc: 'Fonts, images, i18n, cookies, forms, Tailwind v4 and seven deploy presets in one package, one config and one version to track.'
   },
   {
     icon: 'heroicons:archive-box',
@@ -130,7 +130,7 @@ const nuxtAdvantages = [
 ];
 
 const stats = [
-  { value: '6', label: 'deploy presets' },
+  { value: '7', label: 'deploy presets' },
   { value: '4', label: 'fetch modes' },
   { value: '0', label: 'codegen steps you run' },
   { value: '1', label: 'config file' }
@@ -151,7 +151,7 @@ const stats = [
           to="/docs/quick-start"
           class="animate-fade-up inline-flex items-center gap-2 pl-1.5 pr-4 py-1.5 rounded-full text-xs font-semibold bg-surface border border-line-strong text-body hover:border-brand-400 transition-colors shadow-sm"
         >
-          <span class="px-2 py-0.5 rounded-full bg-accent-soft text-accent">v2.0.1</span>
+          <span class="px-2 py-0.5 rounded-full bg-accent-soft text-accent">v3.0.0</span>
           Built on doofpi
           <Icon name="heroicons:arrow-right" class="text-accent" />
         </NuxtLink>
