@@ -47,7 +47,7 @@ type SearchSection = {
   content: string;
 };
 
-type ScoredSearchResult = SearchSection & { score: number; snippet: string };
+type ScoredSearchResult = SearchSection & { score: number; snippet: string; to: string };
 
 let allSections: SearchSection[] = [];
 let fuse: Fuse<SearchSection> | null = null;
@@ -90,6 +90,7 @@ const searchResults = computed<ScoredSearchResult[]>(() => {
     const contentMatch = matches.find(m => m.key === 'content');
     return {
       ...item,
+      to: toCurrentVersion(item.id),
       score: (1 - score) * 10,
       snippet: contentMatch
         ? extractContext(item.content, contentMatch.indices)
@@ -103,6 +104,13 @@ function parseSectionId(id: string): { version: string; slug: string } {
   const path = id.split('#')[0] ?? id;
   const parts = path.split('/').filter(Boolean);
   return { version: parts[1] ?? '', slug: parts.slice(2).join('/') };
+}
+
+// A section may come from an older version (fallback); link to the version being browsed instead.
+function toCurrentVersion(id: string): string {
+  const { slug } = parseSectionId(id);
+  const hash = id.includes('#') ? id.slice(id.indexOf('#')) : '';
+  return `/docs/${currentVersion.value}/${slug}${hash}`;
 }
 
 watch(currentVersion, () => {
@@ -202,7 +210,7 @@ function onKeydown(e: KeyboardEvent) {
     scrollToSelectedResult();
   }
   if (e.key === 'Enter' && searchResults.value[selectedIndex.value]) {
-    navigateTo(searchResults.value[selectedIndex.value]!.id);
+    navigateTo(searchResults.value[selectedIndex.value]!.to);
     closeSearch();
   }
 }
@@ -436,7 +444,7 @@ onMounted(() => {
             <ul v-else class="py-2">
               <li v-for="(result, i) in searchResults" :key="result.id" :data-result-index="i">
                 <NuxtLink
-                  :to="result.id"
+                  :to="result.to"
                   class="w-full text-left px-4 py-3 flex items-start gap-3 transition-colors group"
                   :class="i === selectedIndex ? 'bg-accent-soft' : 'hover:bg-subtle'"
                   @mouseenter="selectedIndex = i"
