@@ -145,8 +145,46 @@ const { data: session, refresh } = useSession<{ user?: { id: string } }>();
 ```
 
 `data` is read-only. After logging in or out through your API, call `await refresh()` to fetch it
-again (from `/_noofpi/session`). It also works in route middleware (`app/middleware`) for client-side
-checks, but protect data on the server: a guard in the browser is only a convenience.
+again (from `/_noofpi/session`).
+
+## In route middleware
+
+`useSession()` also works in route middleware (`app/middleware`) for client-side checks. A guard in
+the browser is only a convenience: protect data on the server. `sessionGuard()` only sees full page
+requests, so client-side navigations (router links, back/forward) are not checked by it.
+
+A middleware runs on the first page load (also after a refresh) and on every client-side
+navigation, and the session is available differently in each:
+
+- **First load**: `data` is already filled, on the server and in the browser, so read it directly.
+  `refresh()` only runs in the browser, so on the server it does nothing. In Vue Router the first
+  load is the one where `from.matched` is empty.
+- **Client-side navigation**: call `await refresh()` first, so the check uses the current session.
+
+Because the session is available on the server, a middleware can also fill a `useState()` from it.
+The value is rendered on the server and sent to the browser, so it survives a refresh with no
+hydration mismatch. This example redirects signed-in users away from the login page, signed-out
+users away from the dashboard on navigations, and keeps a shared `user` state:
+
+```ts [app/middleware/auth.global.ts]
+export default defineRouteMiddleware(async (to, from) => {
+  const isFirstLoad = from.matched.length === 0;
+  const session = useSession<{ user?: { id: string } }>();
+  if (!isFirstLoad) await session.refresh();
+
+  const user = useState<{ id: string } | undefined>("user");
+  user.value = session.data.value.user;
+
+  if (user.value && to.path === "/login") return "/dashboard";
+  // on the first load, a server `sessionGuard()` has already redirected
+  if (!user.value && !isFirstLoad && to.path.startsWith("/dashboard")) return "/login";
+});
+```
+
+Set the state on every load, including the server render. Setting it only in the browser leaves the
+server HTML without the value and causes a hydration mismatch. Pages that `sessionGuard()` does not
+match (such as `/login` above) are not redirected by the server, so do that check in the middleware
+on the first load too.
 
 ## Caching
 
