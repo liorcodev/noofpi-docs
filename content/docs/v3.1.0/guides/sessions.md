@@ -100,9 +100,11 @@ Changes are saved with the response. Server middleware also gets `session` in it
 is never forwarded):
 
 ```ts [server/proxy.ts]
-export default ({ headers, session }) => {
+import type { ProxyHook } from "noofpi/server";
+
+export default (({ headers, session }) => {
   if (session?.data.token) headers.set("Authorization", `Bearer ${session.data.token}`);
-};
+}) satisfies ProxyHook;
 ```
 
 ## Guarding routes
