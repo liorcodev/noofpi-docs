@@ -200,26 +200,15 @@ session, so `onSession` does not run for them.
 threw `must be called inside setup() or app.runWithContext()` there.
 
 The context only covers the start of the callback. Vue clears it at the first `await`, so a
-composable called after an `await` of your own throws the same error. This includes a call in a
-`catch` block, where the `await` above it has already run. Call every composable you need before
-the first `await` and use the stored results afterwards:
+composable called after an `await` of your own throws the same error. Call every composable you
+need before the first `await`:
 
 ```ts
 onSession: async (session) => {
-  // Resolve composables first: the context is gone after the first await
-  const profile = useState("profile");
+  const profile = useState("profile"); // before the await
   const doofpi = useDoofpi();
-  const authClient = useDoofpi({ mode: "lfetch" });
-  const { refresh } = useSession();
 
-  if (session.user && !profile.value) {
-    try {
-      profile.value = await doofpi.account.read();
-    } catch {
-      await authClient.signOut.write(); // fine: the client was created before the await
-      await refresh();
-    }
-  }
+  if (session.user && !profile.value) profile.value = await doofpi.account.read();
 },
 ```
 
