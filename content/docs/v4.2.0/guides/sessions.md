@@ -243,9 +243,29 @@ export default routeGuard<{ user?: { id: string } }>({
 
 The `redirect` page itself is never guarded, so it cannot redirect to itself.
 
-`roles` works as in `sessionGuard()`: `roles: { "/admin/**": "admin" }` with `role: (session) =>
-session.user.role` sends a visitor with another role to `forbidden`. A session without a role (for
-example because `user.role` is not in `session.expose`) opens none of the listed pages.
+### Roles
+
+`roles` keeps visitors out of pages their role does not open, in the browser, with the same options as
+`sessionGuard()`. A signed-in visitor whose role is not listed is sent to `forbidden` (default:
+`authenticated`, then `/`):
+
+```ts [app/middleware/auth.global.ts]
+export default routeGuard({
+  match: ["/app/**"],
+  guestOnly: ["/login"],
+  redirect: "/login",
+  authenticated: "/app",
+  role: (session) => session.user.role,
+  roles: { "/app/admin/**": "admin", "/app/reports/**": ["admin", "editor"] },
+  forbidden: "/app",
+});
+```
+
+A page that matches several patterns needs a role they all list. The role is read from the exposed
+session, so it has to be in `session.expose` (`"user.role"`): a session without a role opens none of
+the listed pages. Use the same `roles` object in `sessionGuard()` to enforce it on the server too,
+where the browser cannot skip it. With [typed sessions](#typing-the-session), `session` in `role` is
+typed. `roles` without `role` throws.
 
 **First load or navigation.** On the first page load (also after a refresh) the session is already
 filled, on the server and in the browser, so the guard reads it directly; a redirect there becomes a
