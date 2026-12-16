@@ -25,6 +25,7 @@ export const DOCS_NAV: DocsNavGroup[] = [
     items: [
       { title: 'Configuration', slug: 'core-concepts/configuration' },
       { title: 'Layouts', slug: 'core-concepts/layouts' },
+      { title: 'Breadcrumb', slug: 'core-concepts/breadcrumb', since: 'v5.1.0' },
       { title: 'Rendering & Route Rules', slug: 'core-concepts/rendering' },
       { title: 'Auto-imports', slug: 'core-concepts/auto-imports' },
       { title: 'Head', slug: 'core-concepts/head' },
