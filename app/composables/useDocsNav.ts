@@ -55,6 +55,7 @@ export const DOCS_NAV: DocsNavGroup[] = [
       { title: 'Caching & Headers', slug: 'guides/caching-and-headers', since: 'v3.0.0' },
       { title: 'Streaming SSR', slug: 'guides/streaming', since: 'v3.0.0' },
       { title: 'Sessions', slug: 'guides/sessions', since: 'v3.0.0' },
+      { title: 'Testing', slug: 'guides/testing', since: 'v5.0.0' },
       { title: 'Devtools', slug: 'guides/devtools' }
     ]
   },
