@@ -77,6 +77,28 @@ Labels are kept with `useState`, so they are rendered on the server and picked u
 | `skip`   | Number of leading path segments to leave out                                                  |
 | `labels` | Labels by path, used instead of the one made from the segment                                 |
 
-::Callout{type="note"}
-noofpi has no breadcrumb component. `useBreadcrumb()` returns plain data, so it works with any UI library.
-::
+## With noofpi-ui
+
+noofpi has no breadcrumb component of its own. `useBreadcrumb()` returns plain data, so it works with any UI library.
+
+[noofpi-ui](https://liorcodev.github.io/noofpi-ui-docs/) ships a matching `NBreadcrumb`. Its `items` are the same
+`{ label, to?, icon? }` objects, so pass `items` straight in. Set `link-as` to `NoofpiLink` so the links navigate
+client-side:
+
+```vue [app/layouts/dashboard.vue]
+<script setup lang="ts">
+import { NoofpiLink } from "noofpi/runtime";
+
+const { items } = useBreadcrumb({
+  home: { label: "Home", icon: "i-lucide-house", to: "/dashboard" },
+  skip: 1,
+});
+</script>
+
+<template>
+  <NBreadcrumb :link-as="NoofpiLink" :items="items" />
+  <slot />
+</template>
+```
+
+`NBreadcrumb` renders the last item as the current page, without a link.
