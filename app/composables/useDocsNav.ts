@@ -42,7 +42,8 @@ export const DOCS_NAV: DocsNavGroup[] = [
       { title: 'Fetch Modes', slug: 'doofpi/fetch-modes' },
       { title: 'Typed Routes', slug: 'doofpi/typed-routes' },
       { title: 'Data Fetching', slug: 'doofpi/data-fetching' },
-      { title: 'Forms', slug: 'doofpi/forms' }
+      { title: 'Forms', slug: 'doofpi/forms' },
+      { title: 'Error Handling', slug: 'doofpi/error-handling', since: 'v5.4.0' }
     ]
   },
   {
