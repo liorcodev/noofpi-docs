@@ -174,6 +174,18 @@ export default sessionGuard({
 `http(s)` URL, which sends the browser to another site or to a server-rendered path of your own site.
 `//host` and other schemes are refused.
 
+### `forbidden` and `authenticated` do the same here
+
+In `sessionGuard()`, both set the page a signed-in browser is sent to when its role is not enough.
+`forbidden: "/app"` and `authenticated: "/app"` behave the same, so you only need one. If you set
+both, `forbidden` is used.
+
+Both exist because of [`routeGuard()`](#in-route-middleware), where `authenticated` has a second job:
+it is also where a signed-in visitor goes when opening a `guestOnly` page such as `/login`.
+`sessionGuard()` has no `guestOnly`, but accepts `authenticated` so you can write the same option in
+both guards. A refresh, checked on the server, then ends on the same page as a client-side
+navigation.
+
 ### Roles
 
 `roles` maps path patterns to the role (or roles) that may open them. A signed-in session whose role
