@@ -31,6 +31,7 @@ export const DOCS_NAV: DocsNavGroup[] = [
       { title: 'Query Parameters', slug: 'core-concepts/route-query', since: 'v5.3.0' },
       { title: 'Loading Indicator', slug: 'core-concepts/loading-indicator', since: 'v5.3.0' },
       { title: 'Rendering & Route Rules', slug: 'core-concepts/rendering' },
+      { title: 'Composables', slug: 'core-concepts/composables', since: 'v5.4.0' },
       { title: 'Auto-imports', slug: 'core-concepts/auto-imports' },
       { title: 'Head', slug: 'core-concepts/head' },
       { title: 'Error Pages', slug: 'core-concepts/error-pages' }

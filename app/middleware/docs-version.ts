@@ -22,6 +22,7 @@ export default defineNuxtRouteMiddleware(to => {
 
   if (!VERSION_PATTERN.test(segments[1] ?? '')) {
     const rest = segments.slice(1).join('/');
-    return navigateTo(`/docs/${getSavedVersion()}/${rest}`, { replace: true });
+    // No `replace`: it would overwrite the page the link was clicked on, breaking Back
+    return navigateTo({ path: `/docs/${getSavedVersion()}/${rest}`, hash: to.hash });
   }
 });
