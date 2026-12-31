@@ -60,12 +60,24 @@ export default defineNoofpiPlugin(({ router }) => {
 </template>
 ```
 
-Use `app.provide` to share a value with `inject`:
+## Provide and inject
+
+`app.provide` in a plugin makes a value available to the whole app. Read it with `inject` and the same key, inside `setup()` or route middleware. `inject` is auto-imported.
 
 ```ts [app/plugins/theme.ts]
 export default defineNoofpiPlugin(({ app }) => {
   app.provide("theme", "dark");
 });
+```
+
+```vue [app/pages/index.vue]
+<script setup lang="ts">
+const theme = inject<string>("theme");
+</script>
+
+<template>
+  <p>Theme: {{ theme }}</p>
+</template>
 ```
 
 ## Vite plugins
