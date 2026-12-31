@@ -60,6 +60,18 @@ export default defineNoofpiPlugin(({ router }) => {
 </template>
 ```
 
+Add the type to `env.d.ts`, so TypeScript knows about `$formatPrice`:
+
+```ts [env.d.ts]
+export {};
+
+declare module "vue" {
+  interface ComponentCustomProperties {
+    $formatPrice: (value: number) => string;
+  }
+}
+```
+
 ## Provide and inject
 
 `app.provide` in a plugin makes a value available to the whole app. Read it with `inject` and the same key, inside `setup()` or route middleware. `inject` is auto-imported.
